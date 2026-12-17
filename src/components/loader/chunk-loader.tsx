@@ -1,4 +1,4 @@
-
+import './chunk-loader.css';
 export default function ChunkLoader({ message }: { message: string }) {
     return (
         <div className="app-root dack-loader">
