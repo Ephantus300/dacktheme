@@ -1,0 +1,125 @@
+.app-root.dack-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at center, #25104d 0%, #10091f 45%, #03030a 100%);
+    color: #fff;
+}
+
+.loader-scene {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+}
+
+.loader-glow {
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: #8b28ff;
+    filter: blur(100px);
+    opacity: 0.5;
+    animation: wolfGlow 3s ease-in-out infinite alternate;
+}
+
+.loader-ring {
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    border: 3px solid transparent;
+    border-top-color: #a855ff;
+    border-bottom-color: #ff6b00;
+    border-radius: 50%;
+    animation: wolfSpin 2s linear infinite;
+}
+
+.loader-logo {
+    position: relative;
+    z-index: 2;
+    width: 140px;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #240b45, #080611);
+    border: 2px solid #9b4dff;
+    box-shadow: 0 0 35px #8b28ff80;
+    animation: wolfPulse 2s ease-in-out infinite;
+}
+
+.loader-logo span {
+    font-size: 70px;
+}
+
+.loader-brand {
+    z-index: 2;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: #d8b4fe;
+    text-shadow: 0 0 20px #8b28ff;
+}
+
+.loader-bar {
+    width: 220px;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #ffffff20;
+}
+
+.loader-progress {
+    width: 40%;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #7c3aed, #ff6b00);
+    animation: loaderProgress 1.8s ease-in-out infinite;
+}
+
+.load-message {
+    z-index: 2;
+    font-size: 14px;
+    color: #c4b5fd;
+}
+
+@keyframes wolfSpin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes wolfPulse {
+    50% { transform: scale(1.06); }
+}
+
+@keyframes wolfGlow {
+    to { opacity: 0.8; transform: scale(1.2); }
+}
+
+@keyframes loaderProgress {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(350%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loader-ring,
+    .loader-logo,
+    .loader-glow,
+    .loader-progress {
+        animation-duration: 5s;
+    }
+}
