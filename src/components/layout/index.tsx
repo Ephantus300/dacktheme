@@ -2,9 +2,10 @@
 import { useEffect, useState } from 'react';
 import clsx from 'clsx';
 import { observer } from 'mobx-react-lite';
-import { Outlet } from 'react-router';
+import { Outlet, useLocation } from 'react-router';
 import { api_base } from '@/external/bot-skeleton';
 import { useStore } from '@/hooks/useStore';
+import { OAUTH_CALLBACK_PATH } from '@/utils/oauth-redirect';
 import { useDevice } from '@deriv-com/ui';
 import { crypto_currencies_display_order, fiat_currencies_display_order } from '../shared';
 import Footer from './footer';
@@ -16,7 +17,8 @@ const Layout = observer(() => {
     const { isDesktop } = useDevice();
     const store = useStore();
     const is_quick_strategy_active = store?.quick_strategy?.is_open;
-    const isCallbackPage = window.location.pathname === '/callback';
+    const { pathname } = useLocation();
+    const isCallbackPage = pathname === OAUTH_CALLBACK_PATH;
 
     const checkClientAccount = JSON.parse(localStorage.getItem('clientAccounts') ?? '{}');
     const getQueryParams = new URLSearchParams(window.location.search);

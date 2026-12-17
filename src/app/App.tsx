@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
 import React from 'react';
-import { createBrowserRouter, createRoutesFromElements, Route, RouterProvider } from 'react-router';
+import { createBrowserRouter, createRoutesFromElements, Navigate, Route, RouterProvider } from 'react-router';
 import { cleanupUrl, handleOAuthCallback } from '@/external/deriv-core';
 import ChunkLoader from '@/components/loader/chunk-loader';
 import LocalStorageSyncWrapper from '@/components/localStorage-sync-wrapper';
@@ -9,6 +9,7 @@ import { useAccountSwitching } from '@/hooks/useAccountSwitching';
 import { useLanguageFromURL } from '@/hooks/useLanguageFromURL';
 import { StoreProvider } from '@/hooks/useStore';
 import { isPreviewMode, PREVIEW_BASE_PATH } from '@/utils/is-preview-mode';
+import { getOAuthRedirectUri, OAUTH_CALLBACK_PATH } from '@/utils/oauth-redirect';
 import { localize, TranslationProvider } from '@deriv-com/translations';
 import CoreStoreProvider from './CoreStoreProvider';
 import i18nInstance from './i18n';
@@ -58,6 +59,12 @@ const router = createBrowserRouter(
             <Route index element={<AppRoot />} />
             {/* App Builder embeds the template at /preview — render the same app shell */}
             <Route path='preview' element={<AppRoot />} />
+            {/* Deriv OAuth redirect target — App's effect exchanges the code, then navigates home */}
+            <Route
+                path={OAUTH_CALLBACK_PATH.slice(1)}
+                element={<ChunkLoader message={localize('Logging you in...')} />}
+            />
+            <Route path='*' element={<Navigate to='/' replace />} />
         </Route>
     ),
     { basename: routerBasename }
@@ -75,15 +82,20 @@ function App() {
     // Handle account switching via URL parameter
     useAccountSwitching();
 
+    const hasHandledCallback = React.useRef(false);
+
     React.useEffect(() => {
         const urlParams = new URLSearchParams(window.location.search);
-        if (!urlParams.has('code')) return;
+        if (!urlParams.has('code') && !urlParams.has('error')) return;
+        // The authorization code is single-use; a second exchange would fail and wipe auth state.
+        if (hasHandledCallback.current) return;
+        hasHandledCallback.current = true;
 
         const handleCallback = async () => {
             try {
                 const authInfo = await handleOAuthCallback(window.location.href, {
                     clientId: process.env.NEXT_PUBLIC_DERIV_APP_ID || '',
-                    redirectUri: window.location.origin,
+                    redirectUri: getOAuthRedirectUri(),
                     scopes: 'trade',
                 });
 
@@ -107,6 +119,9 @@ function App() {
                 console.error('OAuth callback error:', error);
             } finally {
                 cleanupUrl(window.location.origin);
+                if (router.state.location.pathname === OAUTH_CALLBACK_PATH) {
+                    router.navigate({ pathname: '/', search: window.location.search }, { replace: true });
+                }
             }
         };
 
