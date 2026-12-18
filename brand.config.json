@@ -1,5 +1,5 @@
 {
-    "brand_name": "KitTraders",
+    "brand_name": "YourBrand",
     "brand_domain": "yourbrand.com",
     "brand_hostname": {
         "staging": "staging.yourbrand.com/dashboard",
@@ -79,7 +79,7 @@
         "css_variable_prefix": "--brand"
     },
     "platform": {
-        "name": "KitTraders",
+        "name": "Dacklight",
         "i18n": {
             "default_language": "EN"
         },
@@ -110,6 +110,6 @@
             }
         },
         "show_name": true,
-        "logo_path": "/deriv-logo.svg"
+        "logo_path": null
     }
 }

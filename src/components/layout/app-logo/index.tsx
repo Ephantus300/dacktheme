@@ -10,8 +10,7 @@ import './app-logo.scss';
 export const AppLogo = () => {
     return (
         <a href='/' className='app-header__logo' aria-label={localize('Home')}>
-            <LogoMark height={42} />
-            <span className='app-header__logo-powered'>powered by <strong>Deriv</strong></span>
+            <LogoMark height={32} />
         </a>
     );
 };

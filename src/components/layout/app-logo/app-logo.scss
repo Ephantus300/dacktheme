@@ -1,27 +1,11 @@
 .app-header {
     &__logo {
-        position: relative;
         padding-inline-start: 1.6rem;
         padding-inline-end: 1.6rem;
-        height: 48px;
+        height: 32px;
         display: flex;
         align-items: center;
         text-decoration: none;
-    }
-
-    &__logo-powered {
-        position: absolute;
-        left: 6.2rem;
-        bottom: -0.1rem;
-        color: #8b8f98;
-        font-size: 1.1rem;
-        font-style: italic;
-        white-space: nowrap;
-
-        strong {
-            color: #e43f4d;
-            font-style: normal;
-        }
     }
 
     // Logo + app name mark (shared by the header and the mobile drawer).
