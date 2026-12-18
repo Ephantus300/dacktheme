@@ -3,7 +3,7 @@ import { useStore } from '@/hooks/useStore';
 import { generateOAuthURL } from '@/components/shared';
 import { DBOT_TABS } from '@/constants/bot-contents';
 import { observer } from 'mobx-react-lite';
-import heroRobot from './hero-robot.jpg';
+import heroRobot from './hero-robot-1.jpg';
 
 type TCard = { tag: string; title: string; text: string; onClick: () => void; dark?: boolean };
 
