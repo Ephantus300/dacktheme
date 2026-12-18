@@ -458,3 +458,315 @@
         margin-inline-start: 0.4rem;
     }
 }
+
+.tab__dashboard__content {
+    display: block !important;
+    overflow-y: auto !important;
+    padding: 0 !important;
+    background:
+        radial-gradient(circle at 12% 65%, rgba(117, 197, 255, 0.3), transparent 28%),
+        linear-gradient(180deg, #f8fcff 0%, #dceeff 100%);
+}
+
+.dt-home {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 3.2rem 1.6rem 6.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+    box-sizing: border-box;
+    color: #0e2a55;
+}
+
+.dt-hero {
+    display: block;
+    width: 100%;
+    aspect-ratio: 562 / 316;
+    object-fit: cover;
+    border-radius: 0.4rem;
+    box-shadow: 0 1.2rem 2.8rem rgba(12, 54, 112, 0.22);
+}
+
+.dt-card,
+.dt-academy {
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 2.4rem;
+    box-shadow: 0 0.8rem 2.4rem rgba(31, 93, 165, 0.14);
+}
+
+.dt-card {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    width: 100%;
+    min-height: 22.6rem;
+    padding: 2.8rem;
+    background: linear-gradient(135deg, #ffffff 0%, #e8f3ff 100%);
+    color: #102a52;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.dt-card:hover,
+.dt-card:focus-visible {
+    transform: translateY(-0.3rem);
+    box-shadow: 0 1.2rem 2.8rem rgba(31, 93, 165, 0.22);
+}
+
+.dt-card:focus-visible,
+.dt-academy button:focus-visible,
+.dt-risk:focus-visible {
+    outline: 3px solid #38a8f8;
+    outline-offset: 3px;
+}
+
+.dt-card--dark {
+    background: linear-gradient(135deg, #101e59 0%, #164bd0 100%);
+    color: #ffffff;
+}
+
+.dt-card__illustration {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 10.4rem;
+    height: 9.6rem;
+}
+
+.dt-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.8rem;
+    min-width: 0;
+}
+
+.dt-card small {
+    align-self: flex-start;
+    padding: 0.6rem 1.2rem;
+    border-radius: 2rem;
+    background: #ccecff;
+    color: #1762a4;
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.dt-card--dark small {
+    background: #087bd6;
+    color: #b5f1ff;
+}
+
+.dt-card strong {
+    font-size: 2.5rem;
+    line-height: 1.2;
+}
+
+.dt-card .dt-text {
+    font-size: 1.7rem;
+    line-height: 1.5;
+}
+
+.dt-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 5.2rem;
+    width: 5.2rem;
+    height: 5.2rem;
+    border-radius: 1.2rem;
+    background: linear-gradient(145deg, #2895ff, #0750cb);
+    color: #ffffff;
+    font-size: 3rem;
+    line-height: 1;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.dt-card--dark .dt-arrow {
+    background: #ffffff;
+    color: #143772;
+}
+
+.dt-laptop-icon {
+    position: relative;
+    display: block;
+    width: 7.6rem;
+    height: 5rem;
+    border: 0.4rem solid #0e2d70;
+    border-radius: 0.7rem;
+    background: linear-gradient(135deg, #47c6ff, #1c65db);
+    transform: perspective(12rem) rotateX(-4deg) rotateY(8deg);
+}
+
+.dt-laptop-icon::after {
+    content: '';
+    position: absolute;
+    bottom: -1rem;
+    left: -1rem;
+    width: 9.6rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: #6ea9ef;
+    box-shadow: 0 0.3rem 0 #173f88;
+}
+
+.dt-account-icon {
+    position: relative;
+    display: block;
+    width: 6.8rem;
+    height: 6.8rem;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #bde7ff, #3282e6);
+    box-shadow: inset 0 0 0 0.3rem rgba(255, 255, 255, 0.55);
+}
+
+.dt-account-icon::before {
+    content: '';
+    position: absolute;
+    top: 1rem;
+    left: 2.2rem;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: #f6fbff;
+}
+
+.dt-account-icon::after {
+    content: '';
+    position: absolute;
+    bottom: 0.7rem;
+    left: 1.1rem;
+    width: 4.6rem;
+    height: 2.8rem;
+    border-radius: 50% 50% 40% 40%;
+    background: #f6fbff;
+}
+
+.dt-academy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 2.8rem 3.2rem;
+    background: rgba(255, 255, 255, 0.82);
+    color: #102a52;
+}
+
+.dt-academy strong {
+    font-size: 2.3rem;
+    line-height: 1.25;
+}
+
+.dt-academy span {
+    font-size: 1.7rem;
+    line-height: 1.45;
+}
+
+.dt-academy button {
+    margin-top: 0.8rem;
+    padding: 1.5rem 2.8rem;
+    border: 0;
+    border-radius: 1.4rem;
+    background: linear-gradient(145deg, #1c8af1, #0754cf);
+    color: #ffffff;
+    font-size: 1.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 0.6rem 1.4rem rgba(16, 91, 207, 0.25);
+}
+
+.dt-academy button span {
+    margin-inline-start: 0.6rem;
+}
+
+.dt-title {
+    margin: 0.8rem 0 0;
+    padding-inline-start: 1.6rem;
+    border-inline-start: 0.6rem solid #218ce8;
+    color: #102a52;
+    font-size: 3rem;
+    line-height: 1.2;
+}
+
+.dt-risk {
+    position: sticky;
+    bottom: 1.2rem;
+    align-self: flex-end;
+    padding: 1.2rem 1.8rem;
+    border: 1px solid #d8ad00;
+    border-radius: 1.4rem;
+    background: #ffd900;
+    color: #171717;
+    font-size: 1.6rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 0.6rem 1.4rem rgba(117, 92, 0, 0.18);
+}
+
+.dt-risk__symbol {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    margin-inline-end: 0.6rem;
+    border-radius: 0.3rem;
+    background: #171717;
+    color: #ffd900;
+    font-size: 1.3rem;
+}
+
+.dt-risk-box {
+    padding: 1.6rem;
+    border-radius: 1.4rem;
+    background: #fff8d6;
+    color: #1a1a1a;
+    font-size: 1.5rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .dt-home {
+        gap: 2.4rem;
+        padding: 3.2rem 1.6rem 5.6rem;
+    }
+
+    .dt-card {
+        min-height: 22.6rem;
+        padding: 2.8rem 2.4rem;
+    }
+
+    .dt-card__illustration {
+        flex-basis: 8.2rem;
+        transform: scale(0.82);
+        transform-origin: center;
+    }
+
+    .dt-card strong {
+        font-size: 2.4rem;
+    }
+
+    .dt-card .dt-text {
+        font-size: 1.6rem;
+    }
+
+    .dt-arrow {
+        flex-basis: 5rem;
+        width: 5rem;
+        height: 5rem;
+    }
+
+    .dt-academy {
+        padding: 2.8rem 3.2rem;
+    }
+}
+
+@media (min-width: 761px) {
+    .dt-home {
+        padding-top: 4.8rem;
+    }
+}

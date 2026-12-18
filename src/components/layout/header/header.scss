@@ -293,3 +293,47 @@
     from { transform: rotate(0deg); }
     to   { transform: rotate(360deg); }
 }
+
+.auth-actions button {
+    min-width: 10.8rem;
+    height: 4.8rem;
+    border: 2px solid #1769d2 !important;
+    border-radius: 999px !important;
+    font-size: 1.8rem;
+    font-weight: 700 !important;
+}
+
+.auth-actions button:first-of-type {
+    background: linear-gradient(180deg, #2a8df1 0%, #0753c9 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0.4rem 0.8rem rgba(14, 80, 186, 0.22);
+}
+
+.auth-actions button:last-of-type {
+    background: #ffffff !important;
+    color: #183765 !important;
+}
+
+@media (max-width: 600px) {
+    .app-header__logo {
+        padding-inline-start: 0.4rem;
+        padding-inline-end: 0.4rem;
+    }
+
+    .app-header__logo-powered {
+        left: 5.2rem;
+        font-size: 0.9rem;
+    }
+
+    .auth-actions {
+        gap: 0.8rem;
+        padding-block: 0;
+    }
+
+    .auth-actions button {
+        min-width: 9.4rem;
+        height: 4.4rem;
+        margin-inline-end: 0 !important;
+        font-size: 1.6rem;
+    }
+}
