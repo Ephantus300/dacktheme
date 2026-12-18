@@ -1,5 +1,5 @@
 import './tools.scss';
-
+import './theme.scss';.
 const ComingSoon = ({ title, text }: { title: string; text: string }) => (
     <div className='dt-tool'>
         <h2>{title}</h2>
