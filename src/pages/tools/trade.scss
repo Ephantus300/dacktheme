@@ -1,0 +1,13 @@
+.dt-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.dt-price b{font-size:26px}
+.dt-circle{position:relative;aspect-ratio:1}
+.dt-circle svg{width:100%;height:100%}
+.dt-circle__t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%}
+.dt-circle__t b{font-size:18px}.dt-circle__t span{font-size:11px}
+.dt-circle--now .dt-circle__t{background:#111;color:#fff;inset:5px}
+.dt-chips{display:flex;flex-wrap:wrap;gap:8px}
+.dt-chips button{min-width:40px;padding:8px 10px;border-radius:10px;border:1px solid #b9cdf5;background:#fff;color:#0b1f4d;font-weight:700}
+.dt-chips button.on{background:#0b1f4d;color:#fff}
+.dt-buy{flex:1;min-width:130px;padding:14px;border:0;border-radius:14px;color:#fff;display:flex;flex-direction:column;gap:4px;align-items:center;font-size:17px}
+.dt-buy span{font-size:12px;opacity:.9}
+.dt-buy--a{background:#14a3a0}.dt-buy--b{background:#e11d2e}.dt-buy:disabled{opacity:.5}
