@@ -74,8 +74,8 @@
                         setTimeout(function () { el.remove(); }, 600);
                     }, Math.max(0, 2000 - (Date.now() - start)));
                 }
-                window.addEventListener('load', hide);
-                setTimeout(hide, 8000);
+                var t = setInterval(function () { if (document.querySelector('.tab__dashboard')) { clearInterval(t); hide(); } }, 200);
+                setTimeout(hide, 1500);
             })();
         </script>
         <div id="root"></div>
