@@ -1,0 +1,29 @@
+.app-header .ap{position:relative;display:flex;align-items:center;gap:8px;margin-inline-end:10px}
+.ap__cashier{padding:10px 16px;border:0;border-radius:12px;background:#3fb6b0;color:#fff;font-weight:800;font-size:15px}
+.ap__pill{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 6px;border:2px solid #b9cdd0;border-radius:999px;background:#e9f0f0;cursor:pointer}
+.ap__pill--demo{border-color:#e3cfa0;background:#f6efe0}
+.ap__avatar{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid #1f9d8f;color:#1f9d8f;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;background:#fff}
+.ap__pill--demo .ap__avatar{border-color:#d98a00;color:#d98a00}
+.ap__text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;min-width:0}
+.ap__id{font-size:11px;font-weight:700;color:#1f8a7f}
+.ap__pill--demo .ap__id{color:#c47f00}
+.ap__bal{display:flex;align-items:center;gap:6px;margin-top:2px;padding:2px 8px;border-radius:999px;background:#fff;color:#0b1f4d;font-weight:800;font-size:15px;white-space:nowrap}
+.ap__caret{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid currentColor}
+.ap__arrow{width:9px;height:9px;border-right:2.5px solid #0b1f4d;border-bottom:2.5px solid #0b1f4d;transform:rotate(45deg);margin:-4px 2px 0 4px}
+.ap__arrow--up{transform:rotate(-135deg);margin-top:4px}
+.ap__menu{position:absolute;right:0;top:calc(100% + 12px);width:min(86vw,440px);background:#fff;border-radius:22px;box-shadow:0 12px 40px rgba(11,31,77,.28);padding:18px 16px 8px;z-index:1000;display:flex;flex-direction:column;gap:10px}
+.ap__title{margin:0;font-size:20px;font-weight:800;color:#0b1f4d}
+.ap__sub{margin:-6px 0 4px;font-size:14px;color:#8a96ad}
+.ap__acc{display:flex;align-items:center;gap:14px;padding:16px;border-radius:14px;border:1px solid transparent;cursor:pointer;color:#0b1f4d}
+.ap__acc--on{background:#eef4ff;border-color:#c9dcff}
+.ap__sq{flex:none;width:52px;height:52px;border-radius:14px;background:#e3f1f0;color:#1f8a7f;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.ap__acc--demo .ap__sq{background:#fdf0d5;color:#d98a00}
+.ap__acc-text{display:flex;flex-direction:column;flex:1;gap:2px}
+.ap__acc-text b{font-size:17px;color:#3fb6b0}
+.ap__acc--demo .ap__acc-text b{color:#f0a21a}
+.ap__acc-text small{font-size:14px;color:#8a96ad}
+.ap__acc-text span{font-size:20px;font-weight:500}
+.ap__tick{width:28px;height:28px;border-radius:50%;background:#dbe8ff;color:#2f6fed;display:flex;align-items:center;justify-content:center;font-weight:800}
+.ap__reset{padding:12px;border-radius:12px;border:1px solid #d6e4ff;background:#f3f7ff;color:#0b1f4d;font-weight:700;font-size:15px}
+.ap__note{margin:0;text-align:center;font-size:13px;color:#6b7a99}
+.ap__out{margin-top:4px;padding:16px;border:0;border-top:1px solid #e5e9f2;background:none;color:#e11d2e;font-weight:700;font-size:18px}
