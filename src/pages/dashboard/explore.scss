@@ -1,0 +1,5 @@
+.dt-explore{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 16px}
+.dt-explore button{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:10px 6px;border:0;border-radius:16px;background:transparent;color:#0b1f4d}
+.dt-explore img{width:100%;max-width:120px;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply}
+.dt-explore strong{font-size:15px;font-weight:800}
+.dt-explore span{font-size:12px;color:#5b6b8c;line-height:1.3}
