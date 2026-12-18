@@ -1,6 +1,6 @@
 import './tools.scss';
 import './theme.scss';
-import ManualTrading from './manual-trading';
+import ManualTrading from './trade-panel';
 
 const ComingSoon = ({ title, text }: { title: string; text: string }) =>
     title === 'Manual Trading' ? (
