@@ -458,3 +458,310 @@
         margin-inline-start: 0.4rem;
     }
 }
+
+// Welcome dashboard: light blue and white with navy accents
+$dt-navy: #0b1f4d;
+$dt-blue: #1d63ed;
+$dt-border: #d6e4ff;
+$dt-btn: linear-gradient(180deg, #2f80ff, #0b3cc1);
+
+.tab__dashboard__content {
+    display: block !important;
+    overflow-y: auto !important;
+}
+
+.dt-home {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-sizing: border-box;
+}
+
+.dt-stage {
+    display: flex;
+    flex-direction: column;
+    border-radius: 4px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #0a2a8f 0%, #dfe9fb 45%, #eef4ff 100%);
+
+    &__cards {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        margin-top: -40px;
+        padding: 0 24px 24px;
+        position: relative;
+    }
+}
+
+.dt-hero {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 676 / 373;
+    object-fit: cover;
+}
+
+.dt-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 24px 18px;
+    border: 1px solid $dt-border;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #ffffff, #e8f1ff);
+    color: $dt-navy;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(29, 99, 237, 0.14);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 28px rgba(29, 99, 237, 0.22);
+    }
+    &:focus-visible {
+        outline: 3px solid $dt-blue;
+        outline-offset: 2px;
+    }
+    &__icon {
+        width: 72px;
+        height: 72px;
+        flex-shrink: 0;
+        object-fit: contain;
+        border-radius: 14px;
+        mix-blend-mode: multiply;
+    }
+    &__body {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    &__tag {
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: #dbe7ff;
+        color: #1546c4;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+    }
+    &__title {
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.25;
+        text-wrap: balance;
+    }
+    &__text {
+        font-size: 14px;
+        line-height: 1.6;
+        color: #3b4a6b;
+    }
+    &__action {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background: $dt-btn;
+        color: #ffffff;
+        box-shadow: 0 4px 10px rgba(11, 60, 193, 0.35);
+    }
+    &--dark {
+        background: linear-gradient(135deg, #0b1a5e, #1d3fc4);
+        border-color: #ffffff;
+        color: #ffffff;
+
+        .dt-card__icon {
+            mix-blend-mode: normal;
+        }
+        .dt-card__tag {
+            background: #1e3fbf;
+            color: #ffffff;
+        }
+        .dt-card__text {
+            color: #dbe7ff;
+        }
+        .dt-card__action {
+            background: #ffffff;
+            color: #1d3fc4;
+            border: 1px solid $dt-border;
+            box-shadow: none;
+        }
+    }
+}
+
+.dt-academy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 24px 32px;
+    border-radius: 20px;
+    border: 1px solid $dt-border;
+    background: linear-gradient(135deg, #ffffff, #eef4ff);
+    color: $dt-navy;
+    box-shadow: 0 10px 24px rgba(29, 99, 237, 0.12);
+
+    &__title {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 800;
+        line-height: 1.3;
+        text-wrap: balance;
+    }
+    &__text {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.4;
+        color: #3b4a6b;
+    }
+    &__button {
+        margin-top: 20px;
+        padding: 14px 28px;
+        border: 0;
+        border-radius: 10px;
+        background: $dt-btn;
+        color: #ffffff;
+        font-size: 17px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(11, 60, 193, 0.35);
+
+        &:focus-visible {
+            outline: 3px solid $dt-blue;
+            outline-offset: 2px;
+        }
+    }
+}
+
+.dt-explore {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.dt-title {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    border-left: 4px solid $dt-blue;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: $dt-navy;
+}
+
+.dt-risk {
+    position: fixed;
+    right: 16px;
+    bottom: 96px;
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid #e0b400;
+    border-radius: 10px;
+    background: #ffd60a;
+    color: #1a1a1a;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.dt-risk-box {
+    padding: 16px;
+    border-radius: 14px;
+    border: 1px solid #e0b400;
+    background: #fff8d6;
+    color: #1a1a1a;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+// Header auth buttons
+.app-header .auth-actions button {
+    border-radius: 999px !important;
+    border: 2px solid $dt-blue !important;
+}
+.app-header .auth-actions button:first-of-type {
+    background: $dt-btn !important;
+    color: #ffffff !important;
+}
+.app-header .auth-actions button:first-of-type * {
+    color: #ffffff !important;
+}
+
+// Pill tabs
+.main__tabs .dc-tabs__item {
+    margin: 8px 4px !important;
+    padding: 8px 16px !important;
+    border: 1px solid $dt-border !important;
+    border-radius: 999px !important;
+    background: #eef4ff !important;
+    color: $dt-navy !important;
+}
+.main__tabs .dc-tabs__item.dc-tabs__active {
+    background: linear-gradient(180deg, #1d3fc4, $dt-navy) !important;
+    color: #ffffff !important;
+}
+.main__tabs .dc-tabs__item.dc-tabs__active * {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+}
+
+.dt-card__tag {
+    white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+    .dt-home {
+        padding: 8px;
+    }
+    .dt-stage__cards {
+        padding: 0 10px 16px;
+        gap: 16px;
+        margin-top: -28px;
+    }
+    .dt-card {
+        gap: 10px;
+        padding: 18px 12px;
+        border-radius: 16px;
+    }
+    .dt-card__icon {
+        width: 52px;
+        height: 52px;
+    }
+    .dt-card__title {
+        font-size: 19px;
+    }
+    .dt-card__text {
+        font-size: 13.5px;
+        line-height: 1.5;
+    }
+    .dt-card__action {
+        width: 40px;
+        height: 40px;
+    }
+    .dt-academy {
+        padding: 20px 18px;
+    }
+    .dt-academy__title {
+        font-size: 18px;
+    }
+    .dt-title {
+        font-size: 24px;
+    }
+}
