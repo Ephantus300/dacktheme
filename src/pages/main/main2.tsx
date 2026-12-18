@@ -42,7 +42,7 @@ import RunPanel from '../../components/run-panel';
 import ChartModal from '../chart/chart-modal';
 import Dashboard from '../dashboard';
 import RunStrategy from '../dashboard/run-strategy';
-import AnalysisTool from '../tools/analysis-tool';
+import AnalysisTool from '../tools/analysis-view';
 import ComingSoon from '../tools/coming-soon';
 import FreeBots from '../tools/free-bots';
 import QuickBot from '../tools/quick-bot';
