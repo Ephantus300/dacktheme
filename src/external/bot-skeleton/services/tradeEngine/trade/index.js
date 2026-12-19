@@ -46,7 +46,7 @@ const watchScope = ({ store, stopScope, passScope, passFlag }) => {
         const unsubscribe = store.subscribe(() => {
             const newState = store.getState();
 
-            if (newState.newTick === prevTick) return;
+            if (newState.newTick === prevTick && !(window as any).__dtFastExec) return;
             prevTick = newState.newTick;
 
             if (newState.scope === passScope && newState[passFlag]) {
