@@ -1,0 +1,6 @@
+.dt-welcome{position:relative;display:flex;align-items:center;height:26px;overflow:hidden;background:linear-gradient(90deg,#b3121f,#d81f2f,#b3121f);color:#fff;border-top:1px solid rgba(255,255,255,.25);border-bottom:1px solid rgba(0,0,0,.25);width:100%;box-sizing:border-box}
+.dt-welcome__track{display:flex;white-space:nowrap;width:max-content;animation:dt-welcome-scroll 32s linear infinite;will-change:transform}
+.dt-welcome__track span{font:800 11px/26px sans-serif;letter-spacing:.4px;padding-right:60px}
+.dt-welcome__x{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:18px;height:18px;border-radius:50%;border:1.5px solid #fff;background:rgba(0,0,0,.55);color:#fff;font:700 13px/14px sans-serif;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+@keyframes dt-welcome-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+body.dt-banner-on .dt-tool{height:calc(var(--tab-content-height) - 26px)}
