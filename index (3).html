@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" dir="auto" class="light">
+    <head>
+        <!-- Google Tag Manager -->
+        <script>
+            (function (w, d, s, l, i) {
+                w[l] = w[l] || [];
+                w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+                var f = d.getElementsByTagName(s)[0],
+                    j = d.createElement(s),
+                    dl = l != 'dataLayer' ? '&l=' + l : '';
+                j.async = true;
+                j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+                f.parentNode.insertBefore(j, f);
+            })(window, document, 'script', 'dataLayer', 'GTM-KV9538TF');
+        </script>
+        <!-- End Google Tag Manager -->
+
+        <meta charset="UTF-8" />
+        <link rel="icon" type="image/svg+xml" href="<%= assetPrefix %>/deriv-logo.svg" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <meta name="title" content="Automate Your Trades | Deriv Bot" />
+        <meta
+            name="description"
+            content="Import your current bot or learn how to create a trading bot from scratch with our detailed guides, FAQs, and tutorials. Start with a quick strategy!"
+        />
+        <meta property="og:title" content="Deriv Bot" />
+        <meta
+            property="og:description"
+            content="Import your current bot or learn how to create a trading bot from scratch with our detailed guides, FAQs, and tutorials. Start with a quick strategy!"
+        />
+        <title>Automate Your Trades | Deriv Bot</title>
+        <style>
+            :root {
+                font-size: 62.5%;
+            }
+        </style>
+    </head>
+
+    <body class="body theme theme--light">
+        <!-- Google Tag Manager (noscript) -->
+        <noscript
+            ><iframe
+                src="https://www.googletagmanager.com/ns.html?id=GTM-KV9538TF"
+                height="0"
+                width="0"
+                style="display: none; visibility: hidden"
+            ></iframe
+        ></noscript>
+        <!-- End Google Tag Manager (noscript) -->
+
+        <div id="modal_root" class="modal-root"></div>
+        <div id="popup_root" class="popup-root"></div>
+        <div id="dt-loader" role="status" aria-label="Loading DackTheme">
+            <img src="/file_00000000464c8211ad0a0c9de6d2e052.png" alt="DackTheme - Trade smarter. Automate better." /> 
+            <div class="dt-bar"><span></span></div>
+            <canvas id="dt-bush"></canvas>
+            <div id="dt-mist"></div>
+            <canvas id="dt-snow"></canvas>
+        </div>
+        <style>
+            #dt-loader{position:fixed;inset:0;z-index:2147483647;background:#020418;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s}
+            #dt-loader img{width:100%;height:auto;max-height:85%;object-fit:contain}
+            #dt-loader .dt-bar{width:60%;max-width:420px;height:6px;margin-top:24px;border-radius:6px;background:#14143a;overflow:hidden}
+            #dt-loader .dt-bar span{display:block;width:40%;height:100%;background:linear-gradient(90deg,#c026d3,#22d3ee);animation:dt-slide 1.2s ease-in-out infinite}
+            #dt-bush{position:absolute;left:0;right:0;bottom:0;width:100%;height:34%;pointer-events:none}
+            #dt-mist{position:absolute;left:-50%;right:-50%;bottom:0;height:22%;pointer-events:none;background:radial-gradient(ellipse at 30% 100%,rgba(150,190,255,.28),transparent 60%),radial-gradient(ellipse at 75% 100%,rgba(190,150,255,.22),transparent 55%);animation:dt-mist 14s ease-in-out infinite alternate}
+            @keyframes dt-mist{from{transform:translateX(-8%)}to{transform:translateX(8%)}}
+            #dt-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+            #dt-loader.dt-hide{opacity:0;pointer-events:none}
+            @keyframes dt-slide{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+        </style>
+        <script>
+            (function () {
+                var start = Date.now();
+                function hide() {
+                    var el = document.getElementById('dt-loader');
+                    if (!el) return;
+                    setTimeout(function () {
+                        el.classList.add('dt-hide');
+                        setTimeout(function () { el.remove(); }, 600);
+                    }, Math.max(0, 2000 - (Date.now() - start)));
+                }
+                var t = setInterval(function () { if (document.querySelector('.tab__dashboard')) { clearInterval(t); hide(); } }, 200);
+                setTimeout(hide, 15000);
+            })();
+        </script>
+        <script>
+            (function () {
+                var cv = document.getElementById('dt-snow');
+                if (!cv || !cv.getContext) return;
+                var ctx = cv.getContext('2d');
+                var dpr = Math.min(window.devicePixelRatio || 1, 2);
+                var W = 0, H = 0, flakes = [], wind = 0, windT = 0;
+                function size() {
+                    W = cv.clientWidth; H = cv.clientHeight;
+                    cv.width = W * dpr; cv.height = H * dpr;
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                }
+                function make(top) {
+                    var d = Math.random(); // depth: 0 far, 1 near
+                    return {
+                        x: Math.random() * W,
+                        y: top ? -10 : Math.random() * H,
+                        r: 0.8 + d * d * 3.2,
+                        v: 25 + d * 85,
+                        a: 0.35 + d * 0.55,
+                        p: Math.random() * 6.28,
+                        s: 0.6 + Math.random() * 1.2,
+                        sw: 6 + d * 18,
+                        d: d
+                    };
+                }
+                var bc = document.getElementById('dt-bush');
+                function rnd(a, b) { return a + Math.random() * (b - a); }
+                function pine(g, x, base, h, w) {
+                    var tiers = 5;
+                    for (var t = 0; t < tiers; t++) {
+                        var ty = base - h + (h * t) / tiers * 0.9;
+                        var tw = w * (0.35 + t * 0.2);
+                        var th = (h / tiers) * 1.6;
+                        g.fillStyle = '#030a1c';
+                        g.beginPath(); g.moveTo(x, ty); g.lineTo(x - tw, ty + th); g.lineTo(x + tw, ty + th); g.closePath(); g.fill();
+                        g.fillStyle = 'rgba(225,238,255,.85)';
+                        g.beginPath(); g.moveTo(x, ty); g.lineTo(x - tw * 0.55, ty + th * 0.55); g.quadraticCurveTo(x, ty + th * 0.4, x + tw * 0.55, ty + th * 0.55); g.closePath(); g.fill();
+                    }
+                    g.fillStyle = '#030a1c'; g.fillRect(x - 2, base - 2, 4, 8);
+                }
+                function bush(g, x, base, r) {
+                    g.fillStyle = '#051326';
+                    for (var k = 0; k < 5; k++) {
+                        g.beginPath(); g.arc(x + rnd(-r, r), base - rnd(0, r * 0.6), r * rnd(0.5, 0.9), 0, 6.2832); g.fill();
+                    }
+                    g.fillStyle = 'rgba(235,244,255,.9)';
+                    g.beginPath(); g.ellipse(x, base - r * 0.95, r * 0.9, r * 0.22, 0, Math.PI, 0); g.fill();
+                }
+                function drawBush() {
+                    if (!bc) return;
+                    var bw = bc.clientWidth, bh = bc.clientHeight;
+                    bc.width = bw * dpr; bc.height = bh * dpr;
+                    var g = bc.getContext('2d');
+                    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    var seed = Math.random;
+                    for (var x = -10; x < bw + 30; x += rnd(28, 46)) pine(g, x, bh - 10, rnd(bh * 0.45, bh * 0.85), rnd(14, 22));
+                    for (var y = -10; y < bw + 20; y += rnd(30, 52)) bush(g, y, bh - 2, rnd(16, 28));
+                    var gr = g.createLinearGradient(0, bh - 22, 0, bh);
+                    gr.addColorStop(0, '#0a1d3c'); gr.addColorStop(1, '#e8f1ff');
+                    g.fillStyle = gr; g.fillRect(0, bh - 10, bw, 10);
+                }
+                var fire = [], leaves = [];
+                function initExtra() {
+                    fire = []; leaves = [];
+                    for (var i = 0; i < 14; i++) fire.push({ x: rnd(0, W), y: rnd(H * 0.62, H * 0.97), p: rnd(0, 6.28), s: rnd(0.8, 1.8), dx: rnd(-6, 6), dy: rnd(-4, 4) });
+                    for (var j = 0; j < 7; j++) leaves.push({ x: rnd(0, W), y: rnd(-H, H), v: rnd(30, 55), p: rnd(0, 6.28), s: rnd(1, 2), r: rnd(3, 5), rot: rnd(0, 6.28), c: Math.random() < 0.5 ? '#b45309' : '#7c4a1d' });
+                }
+                size();
+                drawBush();
+                initExtra();
+                var n = Math.round(Math.min(160, Math.max(70, (W * H) / 5500)));
+                for (var i = 0; i < n; i++) flakes.push(make(false));
+                window.addEventListener('resize', function () { size(); drawBush(); initExtra(); });
+                var last = performance.now();
+                function frame(now) {
+                    if (!document.getElementById('dt-snow')) return;
+                    var dt = Math.min(0.05, (now - last) / 1000);
+                    last = now;
+                    windT += dt;
+                    wind = Math.sin(windT * 0.35) * 18 + Math.sin(windT * 0.9) * 8;
+                    ctx.clearRect(0, 0, W, H);
+                    for (var i = 0; i < flakes.length; i++) {
+                        var f = flakes[i];
+                        f.p += f.s * dt;
+                        f.y += f.v * dt;
+                        f.x += (Math.sin(f.p) * f.sw + wind * (0.4 + f.d)) * dt;
+                        if (f.y > H + 10 || f.x < -20 || f.x > W + 20) {
+                            flakes[i] = make(true);
+                            if (f.x < -20) flakes[i].x = W + 10;
+                            else if (f.x > W + 20) flakes[i].x = -10;
+                            continue;
+                        }
+                        ctx.beginPath();
+                        ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')';
+                        if (f.d > 0.7) { ctx.shadowColor = 'rgba(200,225,255,.9)'; ctx.shadowBlur = 6; } else { ctx.shadowBlur = 0; }
+                        ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+                        ctx.fill();
+                    }
+                    ctx.shadowBlur = 0;
+                    for (var q = 0; q < leaves.length; q++) {
+                        var l = leaves[q];
+                        l.p += l.s * dt; l.rot += dt * 2; l.y += l.v * dt; l.x += (Math.sin(l.p) * 26 + wind) * dt;
+                        if (l.y > H + 10) { l.y = -10; l.x = rnd(0, W); }
+                        ctx.save(); ctx.translate(l.x, l.y); ctx.rotate(l.rot); ctx.scale(1, 0.5 + 0.5 * Math.abs(Math.sin(l.p)));
+                        ctx.fillStyle = l.c; ctx.beginPath(); ctx.ellipse(0, 0, l.r * 1.6, l.r, 0, 0, 6.2832); ctx.fill(); ctx.restore();
+                    }
+                    for (var m = 0; m < fire.length; m++) {
+                        var ff = fire[m];
+                        ff.p += ff.s * dt; ff.x += ff.dx * dt + Math.sin(ff.p) * 6 * dt; ff.y += ff.dy * dt + Math.cos(ff.p * 0.7) * 5 * dt;
+                        if (ff.x < 0) ff.x = W; if (ff.x > W) ff.x = 0;
+                        if (ff.y < H * 0.55) ff.y = H * 0.55; if (ff.y > H) ff.y = H * 0.55;
+                        var al = 0.15 + 0.85 * Math.max(0, Math.sin(ff.p * 2));
+                        ctx.shadowColor = 'rgba(190,255,120,' + al + ')'; ctx.shadowBlur = 10;
+                        ctx.fillStyle = 'rgba(220,255,150,' + al + ')';
+                        ctx.beginPath(); ctx.arc(ff.x, ff.y, 1.8, 0, 6.2832); ctx.fill();
+                    }
+                    ctx.shadowBlur = 0;
+                    requestAnimationFrame(frame);
+                }
+                requestAnimationFrame(frame);
+            })();
+        </script>
+        <div id="root"></div>
+        <!-- LiveChat script -->
+        <script type="text/javascript" defer>
+            window.__lc = window.__lc || {};
+            window.__lc.license = 12049137;
+            window.__lc.asyncInit = true;
+            (function (n, t, c) {
+                function i(n) {
+                    return e._h ? e._h.apply(null, n) : e._q.push(n);
+                }
+                var e = {
+                    _q: [],
+                    _h: null,
+                    _v: '2.0',
+                    on: function () {
+                        i(['on', c.call(arguments)]);
+                    },
+                    once: function () {
+                        i(['once', c.call(arguments)]);
+                    },
+                    off: function () {
+                        i(['off', c.call(arguments)]);
+                    },
+                    get: function () {
+                        if (!e._h) throw new Error('[LiveChatWidget] You can’t use getters before load.');
+                        return i(['get', c.call(arguments)]);
+                    },
+                    call: function () {
+                        i(['call', c.call(arguments)]);
+                    },
+                    init: function () {
+                        setTimeout(() => {
+                            var n = t.createElement('script');
+                            ((n.async = !0),
+                                (n.type = 'text/javascript'),
+                                (n.src = 'https://cdn.livechatinc.com/tracking.js'),
+                                t.head.appendChild(n));
+                        }, 3000);
+                    },
+                };
+                (!n.__lc.asyncInit && e.init(), (n.LiveChatWidget = n.LiveChatWidget || e));
+            })(window, document, [].slice);
+        </script>
+        <!-- End LiveChat script -->
+    </body>
+</html>
