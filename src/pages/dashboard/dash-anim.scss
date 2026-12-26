@@ -1,0 +1,13 @@
+.da{display:flex;justify-content:center;margin:6px 0 4px}
+.da__svg{width:min(100%,300px);height:auto;display:block;filter:drop-shadow(0 4px 10px rgba(11,31,77,.25))}
+.da__grid{stroke:rgba(255,255,255,.12);stroke-width:1}
+.da__wick{stroke:rgba(255,255,255,.7);stroke-width:1.5}
+.da__candle{transform-box:fill-box;transform-origin:center bottom;animation:da-pulse 2s ease-in-out infinite}
+.da__line{fill:none;stroke:#fde047;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:da-draw 4s ease-in-out infinite}
+.da__dot{fill:#fff;stroke:#fde047;stroke-width:2}
+.da__coin{fill:#fbbf24;stroke:#fff7c2;stroke-width:1.5;animation:da-float 3s ease-in-out infinite}
+.da__coin--2{animation-delay:.8s}
+.da__coin--3{animation-delay:1.6s}
+@keyframes da-pulse{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.72)}}
+@keyframes da-draw{0%{stroke-dashoffset:100}70%,100%{stroke-dashoffset:0}}
+@keyframes da-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
