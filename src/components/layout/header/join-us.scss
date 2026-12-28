@@ -1,0 +1,15 @@
+.dtj__btn{width:26px;height:26px;margin-left:8px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 auto;cursor:pointer;background:linear-gradient(135deg,#c026d3,#2563eb);box-shadow:0 0 0 0 rgba(192,38,211,.6);animation:dtj-pulse 2.2s infinite}
+@keyframes dtj-pulse{0%{box-shadow:0 0 0 0 rgba(192,38,211,.55)}70%{box-shadow:0 0 0 8px rgba(192,38,211,0)}100%{box-shadow:0 0 0 0 rgba(192,38,211,0)}}
+.dtj__back{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.35)}
+.dtj__card{position:fixed;z-index:2147483001;top:54px;left:8px;width:min(250px,86vw);padding:10px;border-radius:14px;background:#fff;color:#111;box-shadow:0 10px 34px rgba(0,0,0,.35);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.dtj__title{font-size:12.5px;font-weight:800;margin:2px 4px 8px}
+.dtj__row{display:flex;align-items:center;gap:9px;padding:7px;border-radius:10px;text-decoration:none;color:#111}
+.dtj__row:hover,.dtj__row:active{background:#f1f3f8}
+.dtj__ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.dtj__ic--wa{background:#25d366}
+.dtj__ic--tg{background:#229ed9}
+.dtj__ic--tt{background:#111}
+.dtj__tx{display:flex;flex-direction:column;flex:1;line-height:1.25}
+.dtj__tx b{font-size:12.5px}
+.dtj__tx i{font-style:normal;font-size:10.5px;color:#6b7280}
+.dtj__go{font-size:18px;color:#9ca3af}
