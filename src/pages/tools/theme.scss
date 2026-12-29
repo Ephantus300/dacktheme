@@ -1,0 +1,132 @@
+// DackTheme header and pill tabs
+.app-header {
+    background: #fff !important;
+    box-shadow: 0 2px 10px rgba(11, 31, 77, 0.08);
+}
+.app-header__logo-img {
+    height: 44px !important;
+    width: 44px !important;
+    border-radius: 10px;
+    object-fit: cover;
+}
+.app-header__logo-text {
+    display: flex;
+    flex-direction: column;
+    margin-left: 1rem !important;
+    font-size: 1.8rem !important;
+    font-weight: 800 !important;
+    color: #0b1f4d !important;
+    line-height: 1.1;
+}
+.app-header__logo-text::after {
+    content: 'powered by Deriv';
+    font-size: 1.1rem;
+    font-weight: 400;
+    font-style: italic;
+    color: #6b7a99;
+}
+.app-header .auth-actions button {
+    border-radius: 999px !important;
+    padding: 8px 22px !important;
+    font-weight: 700 !important;
+    border: 2px solid #1d63ed !important;
+}
+.app-header .auth-actions button:first-child {
+    background: linear-gradient(135deg, #2f80ff, #0b3cc1) !important;
+    color: #fff !important;
+}
+.app-header .auth-actions button:last-child:not(:first-child) {
+    background: #fff !important;
+    color: #1d63ed !important;
+}
+.app-header .auth-actions button:first-child * {
+    color: #fff !important;
+}
+.app-header .auth-actions button:last-child:not(:first-child) * {
+    color: #1d63ed !important;
+}
+
+.main .dc-tabs__list {
+    background: #0b1730 !important;
+    padding: 6px 8px !important;
+    gap: 6px;
+    align-items: center;
+}
+.main .dc-tabs__item {
+    height: auto !important;
+    padding: 6px 12px !important;
+    border-radius: 999px !important;
+    border: 1px solid #22376a !important;
+    background: #16264a !important;
+    color: #e8efff !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    white-space: nowrap;
+    flex-shrink: 0;
+    display: flex !important;
+    align-items: center;
+    gap: 5px;
+    line-height: 1.2 !important;
+    box-shadow: none;
+}
+.main .dc-tabs__item * {
+    color: inherit !important;
+    font-size: inherit !important;
+}
+.main .dc-tabs__item svg,
+.main .dc-tabs__item svg path {
+    fill: #e8efff !important;
+    width: 15px;
+    height: 15px;
+}
+.main .dc-tabs__item.dc-tabs__active {
+    background: linear-gradient(135deg, #0f2a6b, #1747b5) !important;
+    color: #fff !important;
+    border: 1.5px solid #3b9bff !important;
+    box-shadow: 0 0 0 1px rgba(59, 155, 255, 0.5), 0 0 9px 2px rgba(59, 155, 255, 0.7);
+}
+.main .dc-tabs__item.dc-tabs__active svg,
+.main .dc-tabs__item.dc-tabs__active svg path {
+    fill: #fff !important;
+}
+.main .dc-tabs__active-line {
+    display: none !important;
+}
+
+/* hide the Tutorials tab */
+.main li.dc-tabs__item:nth-of-type(4){display:none !important}
+
+/* tab order: Dashboard, Bot Builder, Free Bot, Analysis, DTrader, Risk Calculator, then the rest */
+.main div:has(> li.dc-tabs__item){display:flex !important;flex-wrap:nowrap;gap:6px;align-items:center}
+.main li#id-dbot-dashboard{order:1}
+.main li#id-bot-builder{order:2}
+.main li#id-free-bots{order:3}
+.main li#id-analysis{order:4}
+.main li#id-manual{order:5}
+.main li#id-risk{order:6}
+.main li#id-bulk{order:7}
+.main li#id-prolite{order:8}
+.main li#id-printer{order:9}
+.main li#id-lvbot{order:10}
+.main li#id-precision{order:11}
+.main li#id-hedging{order:12}
+.main li#id-auto{order:13}
+.main li#id-ultimate{order:14}
+.main li#id-speed{order:15}
+.main li#id-quick-bot{order:16}
+.main li#id-tradingview{order:17}
+.main li#id-charts{order:18}
+.main li#id-tutorials{order:19}
+.main li#id-charts--disabled{order:18}
+.main li.dc-tabs__item svg.dt-ti,.main li.dc-tabs__item svg.dt-ti *,.main li.dc-tabs__item.dc-tabs__active svg.dt-ti,.main li.dc-tabs__item.dc-tabs__active svg.dt-ti *{fill:none !important;stroke:currentColor !important;stroke-width:2 !important;width:auto;height:auto}
+.main li.dc-tabs__item svg.dt-ti{width:16px !important;height:16px !important}
+
+/* Dashboard (home) and Free Bot (robot): black icon on a small white circle */
+.main li.dc-tabs__item .dt-chip{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:0 0 22px;border-radius:50%;background:#fff}
+.main li.dc-tabs__item .dt-chip svg.dt-ti,.main li.dc-tabs__item .dt-chip svg.dt-ti *,.main li.dc-tabs__item.dc-tabs__active .dt-chip svg.dt-ti,.main li.dc-tabs__item.dc-tabs__active .dt-chip svg.dt-ti *{stroke:#000 !important;fill:none !important}
+.main li.dc-tabs__item .dt-chip svg.dt-ti{width:14px !important;height:14px !important}
+.main li.dc-tabs__item .dt-chip .dt-emo{font-size:13px !important;line-height:1;filter:grayscale(1) brightness(0)}
+
+/* quill icons (Bot Builder, Charts) inside the chip: black too */
+.main li.dc-tabs__item .dt-chip svg:not(.dt-ti),.main li.dc-tabs__item .dt-chip svg:not(.dt-ti) path,.main li.dc-tabs__item.dc-tabs__active .dt-chip svg:not(.dt-ti),.main li.dc-tabs__item.dc-tabs__active .dt-chip svg:not(.dt-ti) path{fill:#000 !important}
+.main li.dc-tabs__item .dt-chip svg:not(.dt-ti){width:14px !important;height:14px !important}
